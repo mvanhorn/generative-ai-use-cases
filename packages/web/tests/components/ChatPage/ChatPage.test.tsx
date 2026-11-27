@@ -397,3 +397,12 @@ describe('ChatPage default system prompt', () => {
     expect(storedDefault()).toBeUndefined();
   });
 });
+
+it('lets pointer events pass through the gutter beside the composer', async () => {
+  await reload();
+  const view = renderAt('/chat');
+  const wrapper = screen.getByTestId('send').closest('.fixed');
+  expect(wrapper?.classList).toContain('pointer-events-none');
+  expect(wrapper?.classList).toContain('[&>*]:pointer-events-auto');
+  view.unmount();
+});
